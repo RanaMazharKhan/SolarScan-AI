@@ -1,0 +1,6 @@
+# S1-2: Prepare Python and YOLOv11s AI/ML model environment
+torch
+ultralytics
+pillow
+opencv-python
+numpy
