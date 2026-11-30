@@ -1,0 +1,7 @@
+# S1-14: QA testing on registration, auth, RBAC, ownership
+pytest
+pytest-django
+djangorestframework
+pillow
+playwright
+pytest-playwright
