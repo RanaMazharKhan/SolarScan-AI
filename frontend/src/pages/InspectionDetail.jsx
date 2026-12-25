@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function InspectionDetail() {
-  return (
-    <main className="container">
-      <h1>Inspection Detail</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Inspection Detail" text="Full details of a single inspection will appear here." />
 }

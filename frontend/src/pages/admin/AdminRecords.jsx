@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../../components/ComingSoon'
 
 export default function AdminRecords() {
-  return (
-    <main className="container">
-      <h1>Admin Records</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Admin Records" text="Inspection records for administrators will appear here." />
 }

@@ -1,7 +1,8 @@
-// S2-5: Data-use notice and consent, analysis stays blocked until agreed
+// Data-use notice and consent — premium card, consent logic unchanged
 import React, { useState } from 'react'
 import { api } from '../api/client'
 import FeedbackBanner from './FeedbackBanner'
+import { Arrow } from './Reveal'
 
 export default function ConsentNotice({ reference, onAgreed }) {
   const [checked, setChecked] = useState(false)
@@ -28,7 +29,8 @@ export default function ConsentNotice({ reference, onAgreed }) {
   }
 
   return (
-    <section className="card">
+    <section className="consent-card">
+      <span className="eyebrow">Before you upload</span>
       <h3>How your images will be used</h3>
       <p>
         Your panel images will be checked by SolarScan's AI models to look for dust, bird droppings,
@@ -36,15 +38,13 @@ export default function ConsentNotice({ reference, onAgreed }) {
         Your images are stored with your inspection and are only visible to you and SolarScan administrators.
       </p>
       <FeedbackBanner type="error" message={error} onClose={() => setError('')} />
-      <label>
-        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />{' '}
-        I understand and agree to my images being analysed as described above.
+      <label className="consent-check">
+        <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
+        <span>I understand and agree to my images being analysed as described above.</span>
       </label>
-      <div style={{ marginTop: 12 }}>
-        <button type="button" className="btn btn-primary" disabled={!checked || saving} onClick={handleAgree}>
-          {saving ? 'Saving…' : 'Agree and continue'}
-        </button>
-      </div>
+      <button type="button" className="btn btn-primary" disabled={!checked || saving} onClick={handleAgree}>
+        {saving ? 'Saving…' : 'Agree and continue'} <Arrow />
+      </button>
     </section>
   )
 }

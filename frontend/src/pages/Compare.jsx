@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function Compare() {
-  return (
-    <main className="container">
-      <h1>Compare Inspections</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Compare Inspections" text="Side-by-side comparison of two inspections will appear here." />
 }

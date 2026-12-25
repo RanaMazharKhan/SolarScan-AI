@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function Results() {
-  return (
-    <main className="container">
-      <h1>Inspection Results</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Inspection Results" text="Detected defects, health score and fix-it steps will appear here." />
 }

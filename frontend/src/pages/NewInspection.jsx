@@ -1,4 +1,4 @@
-// S2-3: New Inspection page with pathway selector, consent, uploads and analyse
+// New Inspection — premium pathway cards + upload flow, logic unchanged
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
@@ -7,11 +7,12 @@ import RgbUploader from '../components/RgbUploader'
 import ThermalUploader from '../components/ThermalUploader'
 import UploadSummary from '../components/UploadSummary'
 import FeedbackBanner from '../components/FeedbackBanner'
+import Reveal, { Arrow } from '../components/Reveal'
 
 const PATHWAYS = [
-  { value: 'RGB', label: 'RGB only', text: 'Normal photos of the panels.' },
-  { value: 'THERMAL', label: 'Thermal only', text: 'Thermal camera images of the panels.' },
-  { value: 'BOTH', label: 'Both', text: 'RGB photos and thermal images together.' },
+  { value: 'RGB', icon: '◎', label: 'RGB only', text: 'Normal photos of the panels. Dust, cracks and droppings check — free.' },
+  { value: 'THERMAL', icon: '◉', label: 'Thermal only', text: 'Thermal camera images of the panels. Hotspot check — free.' },
+  { value: 'BOTH', icon: '✦', label: 'Both', text: 'RGB photos and thermal images together for the deepest check — free.' },
 ]
 
 export default function NewInspection() {
@@ -53,49 +54,75 @@ export default function NewInspection() {
     }
   }
 
+  const showRgb = pathway === 'RGB' || pathway === 'BOTH'
+  const showThermal = pathway === 'THERMAL' || pathway === 'BOTH'
+
   return (
     <main className="container">
-      <h1>New inspection</h1>
+      <Reveal className="page-head">
+        <span className="eyebrow">New inspection — free</span>
+        <h1>One photo in. One health score out.</h1>
+        <p className="lead">
+          Choose your scan type, add your panel images, and SolarScan AI does the rest.
+          Both RGB and thermal scans are completely free.
+        </p>
+      </Reveal>
       <FeedbackBanner type="error" message={error} onClose={() => setError('')} />
       {!inspection && (
-        <section className="card">
-          <h3>Choose what you want to check</h3>
-          <div className="pathway-options">
-            {PATHWAYS.map((option) => (
-              <label key={option.value} className={'pathway-option' + (pathway === option.value ? ' selected' : '')}>
-                <input
-                  type="radio"
-                  name="pathway"
-                  value={option.value}
-                  checked={pathway === option.value}
-                  onChange={() => setPathway(option.value)}
-                />{' '}
-                <strong>{option.label}</strong>
-                <br />
-                <span className="page-note">{option.text}</span>
-              </label>
-            ))}
-          </div>
-          <button type="button" className="btn btn-primary" disabled={creating} onClick={handleCreate}>
-            {creating ? 'Starting…' : 'Start inspection'}
-          </button>
-        </section>
+        <Reveal>
+          <section>
+            <h3 style={{ fontSize: 24 }}>Choose what you want to check</h3>
+            <div className="pathway-options">
+              {PATHWAYS.map((option) => (
+                <label
+                  key={option.value}
+                  className={'pathway-option' + (pathway === option.value ? ' selected' : '')}
+                >
+                  <input
+                    type="radio"
+                    name="pathway"
+                    value={option.value}
+                    checked={pathway === option.value}
+                    onChange={() => setPathway(option.value)}
+                  />
+                  <span className="pathway-check" aria-hidden="true">
+                    {pathway === option.value ? '✓' : ''}
+                  </span>
+                  <span className="pathway-icon" aria-hidden="true">{option.icon}</span>
+                  <strong>{option.label}</strong>
+                  <span className="page-note">{option.text}</span>
+                  <p style={{ margin: '14px 0 0' }}><span className="free-chip">Free</span></p>
+                </label>
+              ))}
+            </div>
+            <button type="button" className="btn btn-primary" disabled={creating} onClick={handleCreate}>
+              {creating ? 'Starting…' : 'Start inspection'} <Arrow />
+            </button>
+          </section>
+        </Reveal>
       )}
       {inspection && (
         <>
-          <p>Inspection reference: <strong>{inspection.reference}</strong></p>
+          <p className="ref-pill">Inspection reference <span>{inspection.reference}</span></p>
           <ConsentNotice reference={inspection.reference} onAgreed={() => setConsented(true)} />
           {consented && (
             <>
-              {(pathway === 'RGB' || pathway === 'BOTH') && (
-                <RgbUploader reference={inspection.reference} onUploaded={handleUploaded} />
-              )}
-              {(pathway === 'THERMAL' || pathway === 'BOTH') && (
-                <ThermalUploader reference={inspection.reference} onUploaded={handleUploaded} />
-              )}
+              <div className={'upload-grid' + (showRgb && showThermal ? '' : ' single')}>
+                {showRgb && (
+                  <RgbUploader reference={inspection.reference} onUploaded={handleUploaded} />
+                )}
+                {showThermal && (
+                  <ThermalUploader reference={inspection.reference} onUploaded={handleUploaded} />
+                )}
+              </div>
               <UploadSummary images={images} />
-              <button type="button" className="btn btn-primary" disabled={images.length === 0 || analysing} onClick={handleAnalyse}>
-                {analysing ? 'Analysing…' : 'Analyse my images'}
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={images.length === 0 || analysing}
+                onClick={handleAnalyse}
+              >
+                {analysing ? 'Analysing…' : 'Analyse my images'} <Arrow />
               </button>
             </>
           )}

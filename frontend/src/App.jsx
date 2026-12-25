@@ -1,8 +1,12 @@
-// S1-5: App shell with navigation and the route skeleton for all sprints
-import React from 'react'
-import { Routes, Route, Link, Navigate, useNavigate } from 'react-router-dom'
-import { AuthProvider, useAuth } from './context/AuthContext'
+// App shell: premium NavBar + Footer around the existing routes (paths unchanged)
+import React, { useEffect } from 'react'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'framer-motion'
+import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
+import NavBar from './components/NavBar'
+import Footer from './components/Footer'
+import Home from './pages/Home'
 import Register from './pages/Register'
 import Login from './pages/Login'
 import Dashboard from './pages/Dashboard'
@@ -19,62 +23,19 @@ import AdminRecords from './pages/admin/AdminRecords'
 import AdminPlans from './pages/admin/AdminPlans'
 import ChatbotWidget from './components/ChatbotWidget'
 
-function HomePage() {
+function PageShell() {
+  const location = useLocation()
+  const reduce = useReducedMotion()
+  useEffect(() => { window.scrollTo(0, 0) }, [location.pathname])
   return (
-    <main className="container">
-      <section className="hero">
-        <h1>SolarScan</h1>
-        <p>Upload photos of your solar panels and get an AI-based health estimate, findings and care recommendations.</p>
-        <Link className="btn btn-primary" to="/register">Get started</Link>
-      </section>
-      <section className="light-section">
-        <h2>How it works</h2>
-        <p>Create an inspection, add RGB or thermal images, and SolarScan checks them for dust, bird droppings, cracks, electrical damage and hotspots.</p>
-      </section>
-    </main>
-  )
-}
-
-function NavBar() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
-  async function handleLogout() {
-    await logout()
-    navigate('/login')
-  }
-  return (
-    <header className="nav">
-      <Link className="brand" to="/">SolarScan</Link>
-      <nav>
-        {user ? (
-          <>
-            <Link to="/dashboard">Dashboard</Link>
-            <Link to="/inspections/new">New inspection</Link>
-            <Link to="/history">History</Link>
-            <Link to="/plans">Plans</Link>
-            <Link to="/compare">Compare</Link>
-            {user.role === 'TECHNICIAN' && <Link to="/technician/status">My verification</Link>}
-            {user.role === 'ADMIN' && <Link to="/admin/verifications">Admin</Link>}
-            <button type="button" className="btn btn-secondary" onClick={handleLogout}>Log out</button>
-          </>
-        ) : (
-          <>
-            <Link to="/plans">Plans</Link>
-            <Link to="/login">Log in</Link>
-            <Link to="/register">Register</Link>
-          </>
-        )}
-      </nav>
-    </header>
-  )
-}
-
-export default function App() {
-  return (
-    <AuthProvider>
-      <NavBar />
+    <motion.div
+      key={location.pathname}
+      initial={reduce ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3, ease: 'easeOut' }}
+    >
       <Routes>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<Login />} />
         <Route path="/plans" element={<Plans />} />
@@ -91,6 +52,16 @@ export default function App() {
         <Route path="/admin/plans" element={<ProtectedRoute adminOnly><AdminPlans /></ProtectedRoute>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </motion.div>
+  )
+}
+
+export default function App() {
+  return (
+    <AuthProvider>
+      <NavBar />
+      <PageShell />
+      <Footer />
       <ChatbotWidget />
     </AuthProvider>
   )
