@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../../components/ComingSoon'
 
 export default function VerificationQueue() {
-  return (
-    <main className="container">
-      <h1>Verification Queue</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Verification Queue" text="Technician verification requests will be reviewed here." />
 }

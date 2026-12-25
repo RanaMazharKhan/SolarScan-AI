@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function Dashboard() {
-  return (
-    <main className="container">
-      <h1>Dashboard</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Dashboard" text="Your inspections, health scores and reports will live here." />
 }

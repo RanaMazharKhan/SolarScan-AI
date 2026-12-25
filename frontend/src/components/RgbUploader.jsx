@@ -1,8 +1,9 @@
-// S2-6: RGB image selector with preview and retry on failure
-import React, { useState } from 'react'
+// RGB Photo Analysis uploader — premium dropzone UI, upload logic unchanged
+import React, { useRef, useState } from 'react'
 import { api } from '../api/client'
 import { validateImageFile } from '../utils/validators'
 import FeedbackBanner from './FeedbackBanner'
+import { Arrow } from './Reveal'
 
 export default function RgbUploader({ reference, onUploaded }) {
   const [file, setFile] = useState(null)
@@ -10,9 +11,10 @@ export default function RgbUploader({ reference, onUploaded }) {
   const [error, setError] = useState('')
   const [uploading, setUploading] = useState(false)
   const [uploaded, setUploaded] = useState(false)
+  const [dragOver, setDragOver] = useState(false)
+  const inputRef = useRef(null)
 
-  function handleSelect(e) {
-    const chosen = e.target.files[0] || null
+  function acceptFile(chosen) {
     setUploaded(false)
     setError('')
     if (previewUrl) URL.revokeObjectURL(previewUrl)
@@ -30,6 +32,21 @@ export default function RgbUploader({ reference, onUploaded }) {
     }
     setFile(chosen)
     setPreviewUrl(URL.createObjectURL(chosen))
+  }
+
+  function handleSelect(e) {
+    acceptFile(e.target.files[0] || null)
+  }
+
+  function handleDrop(e) {
+    e.preventDefault()
+    setDragOver(false)
+    acceptFile((e.dataTransfer.files && e.dataTransfer.files[0]) || null)
+  }
+
+  function removeFile() {
+    acceptFile(null)
+    if (inputRef.current) inputRef.current.value = ''
   }
 
   async function handleUpload() {
@@ -51,23 +68,57 @@ export default function RgbUploader({ reference, onUploaded }) {
   }
 
   return (
-    <section className="card">
-      <h3>Add an RGB (normal photo) image</h3>
-      <input type="file" accept=".jpg,.jpeg,.png" onChange={handleSelect} aria-label="Choose an RGB image" />
-      {previewUrl && (
-        <div className="preview-box" style={{ marginTop: 12 }}>
-          <img src={previewUrl} alt="Preview of the selected RGB panel" />
+    <section className="uploader-card">
+      <div className="uploader-strip">
+        <img src="/images/hero-detect.jpg" alt="" loading="lazy" />
+        <span className="free-chip">Free</span>
+      </div>
+      <div className="uploader-body">
+        <h3>RGB Photo Analysis</h3>
+        <p className="page-note">Normal phone photo of your panels — dust, cracks and droppings check.</p>
+        <div
+          className={'dropzone' + (dragOver ? ' drag-over' : '')}
+          role="button"
+          tabIndex={0}
+          aria-label="Choose an RGB image"
+          onClick={() => inputRef.current && inputRef.current.click()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inputRef.current && inputRef.current.click() } }}
+          onDragOver={(e) => { e.preventDefault(); setDragOver(true) }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={handleDrop}
+        >
+          <span className="dz-icon" aria-hidden="true">⬆</span>
+          <strong>Drop panel photos here, or tap to browse</strong>
+          <span>JPG or PNG, up to 10 MB</span>
         </div>
-      )}
-      <FeedbackBanner type="error" message={error} onClose={() => setError('')} />
-      {uploaded && <FeedbackBanner type="success" message="Image uploaded and attached to this inspection." />}
-      <div style={{ marginTop: 12, display: 'flex', gap: 10 }}>
-        <button type="button" className="btn btn-primary" disabled={!file || uploading} onClick={handleUpload}>
-          {uploading ? 'Uploading…' : 'Upload image'}
-        </button>
-        {error && file && (
-          <button type="button" className="btn btn-secondary" onClick={handleUpload}>Retry upload</button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept=".jpg,.jpeg,.png"
+          onChange={handleSelect}
+          aria-label="Choose an RGB image"
+          style={{ display: 'none' }}
+        />
+        {file && (
+          <div className="file-row">
+            {previewUrl && <img src={previewUrl} alt="Preview of the selected RGB panel" />}
+            <div className="file-meta">
+              <strong>{file.name}</strong>
+              <span>{(file.size / 1024).toFixed(0)} KB</span>
+            </div>
+            <button type="button" className="remove-btn" onClick={removeFile}>Remove</button>
+          </div>
         )}
+        <FeedbackBanner type="error" message={error} onClose={() => setError('')} />
+        {uploaded && <FeedbackBanner type="success" message="Image uploaded and attached to this inspection." />}
+        <div style={{ marginTop: 18, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button type="button" className="btn btn-primary" disabled={!file || uploading} onClick={handleUpload}>
+            {uploading ? 'Uploading…' : 'Upload image'} <Arrow />
+          </button>
+          {error && file && (
+            <button type="button" className="btn btn-secondary" onClick={handleUpload}>Retry upload</button>
+          )}
+        </div>
       </div>
     </section>
   )

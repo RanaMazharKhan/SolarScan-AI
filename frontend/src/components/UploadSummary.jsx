@@ -1,4 +1,4 @@
-// S2-12: Upload summary panel, files attached to the inspection by modality
+// Upload summary — files attached to the inspection by modality
 import React from 'react'
 
 export default function UploadSummary({ images }) {
@@ -12,7 +12,7 @@ export default function UploadSummary({ images }) {
         {list.length === 0 ? (
           <p className="page-note">No files added yet.</p>
         ) : (
-          <ul>
+          <ul className="summary-list">
             {list.map((img, index) => (
               <li key={img.id || index}>
                 {img.file_name || img.file || 'Image ' + (index + 1)}
@@ -28,8 +28,10 @@ export default function UploadSummary({ images }) {
   return (
     <section className="card">
       <h3>Files attached to this inspection</h3>
-      {renderList('RGB images', rgb)}
-      {renderList('Thermal images', thermal)}
+      <div className="summary-grid">
+        {renderList('RGB images', rgb)}
+        {renderList('Thermal images', thermal)}
+      </div>
     </section>
   )
 }

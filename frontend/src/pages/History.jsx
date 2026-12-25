@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function History() {
-  return (
-    <main className="container">
-      <h1>Inspection History</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Inspection History" text="Every past inspection and its health score will be listed here." />
 }

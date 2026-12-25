@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../../components/ComingSoon'
 
 export default function AdminPlans() {
-  return (
-    <main className="container">
-      <h1>Admin Plans</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Admin Plans" text="Plan management for administrators will appear here." />
 }

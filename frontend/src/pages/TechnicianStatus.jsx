@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function TechnicianStatus() {
-  return (
-    <main className="container">
-      <h1>My Verification</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="My Verification" text="Your technician verification status will appear here." />
 }

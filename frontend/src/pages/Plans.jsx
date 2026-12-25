@@ -1,10 +1,6 @@
 import React from 'react'
+import ComingSoon from '../components/ComingSoon'
 
 export default function Plans() {
-  return (
-    <main className="container">
-      <h1>Plans</h1>
-      <p>Coming in Sprint 3.</p>
-    </main>
-  )
+  return <ComingSoon title="Plans" text="Both RGB and thermal scans are completely free. Plan details will appear here." />
 }
