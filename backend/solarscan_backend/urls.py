@@ -4,6 +4,7 @@ from django.urls import path
 
 from core import views_auth
 from core import views_inspection, views_consent, views_upload
+from core import views_bulk_upload, views_analyze, views_results, views_status
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/csrf/', views_auth.CSRFTokenView.as_view(), name='csrf'),
@@ -15,5 +16,8 @@ urlpatterns = [
     path('api/inspections/<str:reference>/', views_inspection.InspectionDetailView.as_view()),
     path('api/inspections/<str:reference>/consent/', views_consent.ConsentView.as_view()),
     path('api/inspections/<str:reference>/images/', views_upload.ImageUploadView.as_view()),
-    path('api/inspections/<str:reference>/analyze/', views_inspection.InspectionAnalyzePlaceholderView.as_view()),
+    path('api/inspections/<str:reference>/images/bulk/', views_bulk_upload.BulkImageUploadView.as_view()),
+    path('api/inspections/<str:reference>/analyze/', views_analyze.AnalyzeView.as_view()),
+    path('api/inspections/<str:reference>/results/', views_results.ResultsView.as_view()),
+    path('api/inspections/<str:reference>/status/', views_status.InspectionStatusView.as_view()),
 ]

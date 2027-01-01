@@ -20,3 +20,4 @@ class User(AbstractUser):
     def __str__(self):
         return f'{self.email} ({self.role})'
 from .models_inspection import Inspection, InspectionImage, ConsentRecord
+from .models_detection import Detection
