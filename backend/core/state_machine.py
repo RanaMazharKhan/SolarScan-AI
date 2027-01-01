@@ -4,7 +4,7 @@
 TRANSITIONS = {
     'RECEIVED': ['PROCESSING', 'FAILED'],
     'PROCESSING': ['COMPLETED', 'FAILED'],
-    'COMPLETED': [],
+    'COMPLETED': ['PROCESSING'],  # re-run allowed
     'FAILED': ['PROCESSING'],  # a failed run may be retried
 }
 

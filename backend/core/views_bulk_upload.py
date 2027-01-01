@@ -1,4 +1,5 @@
 # S3-3: Multi-image RGB upload with per-image indexing (PB-019)
+from django.shortcuts import get_object_or_404
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -15,7 +16,7 @@ class BulkImageUploadView(APIView):
     permission_classes = [IsAuthenticated, IsOwnerOrAdmin]
 
     def post(self, request, reference):
-        inspection = Inspection.objects.get(reference=reference)
+        inspection = get_object_or_404(Inspection, reference=reference)
         self.check_object_permissions(request, inspection)
 
         files = request.FILES.getlist('files')
