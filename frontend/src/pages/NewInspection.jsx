@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { api } from '../api/client'
 import ConsentNotice from '../components/ConsentNotice'
 import RgbUploader from '../components/RgbUploader'
+import MultiRgbUploader from '../components/MultiRgbUploader'
 import ThermalUploader from '../components/ThermalUploader'
 import UploadSummary from '../components/UploadSummary'
 import FeedbackBanner from '../components/FeedbackBanner'
@@ -111,6 +112,7 @@ export default function NewInspection() {
                 {showRgb && (
                   <RgbUploader reference={inspection.reference} onUploaded={handleUploaded} />
                 )}
+                <MultiRgbUploader reference={inspection.reference} onUploaded={handleUploaded} />
                 {showThermal && (
                   <ThermalUploader reference={inspection.reference} onUploaded={handleUploaded} />
                 )}
