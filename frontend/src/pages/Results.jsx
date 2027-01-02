@@ -50,7 +50,7 @@ export default function Results() {
             </section>
           )}
           {(results.images || []).map((image, index) => (
-            <section className="card" key={image.id || index}>
+            <section className="card" key={image.image_id || index}>
               <h3>{image.modality} image {index + 1}</h3>
               <DetectionViewer image={image} detections={image.detections || []} />
             </section>

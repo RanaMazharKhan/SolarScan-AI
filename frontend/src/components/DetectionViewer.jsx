@@ -1,6 +1,6 @@
 // S3-10: Annotated image viewer, bounding boxes drawn over the photo
 import React, { useState } from 'react'
-
+import { API_BASE } from '../api/client'
 const CLASS_LABELS = {
   dust_soiling: 'Dust soiling',
   bird_droppings: 'Bird droppings',
@@ -23,7 +23,7 @@ export default function DetectionViewer({ image, detections }) {
   return (
     <div>
       <div className="preview-box">
-        <img src={image.url || image.file_url} alt="Annotated panel" onLoad={handleLoad} />
+        <img src={(image.url || image.file_url || image.file || '').startsWith('http') ? (image.url || image.file_url || image.file) : API_BASE + (image.url || image.file_url || image.file || '')} alt="Annotated panel" onLoad={handleLoad} />
         {(detections || []).map((det, index) => {
           const box = det.box || []
           if (box.length !== 4) return null
