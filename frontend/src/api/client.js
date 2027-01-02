@@ -1,5 +1,5 @@
 // S1-5: API client with CSRF protection
-const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+const API_BASE = import.meta.env.VITE_API_BASE_URL || ''
 
 async function getCsrfToken() {
   const res = await fetch(API_BASE + '/api/auth/csrf/', {
